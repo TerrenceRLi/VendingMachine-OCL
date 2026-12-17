@@ -1,0 +1,547 @@
+import ecore : 'http://www.eclipse.org/emf/2002/Ecore';
+
+package vvm : vvm = 'http://www.asu.edu/cse460/vvm'
+{
+	datatype Icon : 'javax.swing.Icon';
+
+	/* Section ONE: Products
+	 * 
+	 * IProductInfo is the interface in package vendsys for Product, which defines all the selector methods.
+	 * 
+	 * Product is the class from package extern, defines the frame for all the product objects in the vending machine. 
+	 * It implements the interface IProductInfo from vendsys. The java code defines the attributes, and the operations of 
+	 * selectors(getters) and modifiers(setters).
+	 * 
+	 * IProductDatabase is the interface in package vendsys for Product, which defines all the selector methods. It acts
+	 * as Strategy from strategy design pattern, defines the selector to return the full list of products and the modifier 
+	 * to decrement the quantity of a specific product. 
+	 * 
+	 * MyProductDatabase is the class from package extern, defines the list to store the product objects and method to access
+	 * and modify the products. It acts as a ConcreteStrategy from strategy design pattern, provides the detailed algorithm 
+	 * encapsulated by the interface. 
+	 */
+
+	abstract class IProductInfo { interface }
+	{
+		
+		operation getID() : Integer[1];					-- the getter returns the ID of the product as an integer with exactly 1 multiplicity. 
+		operation getName() : String[1];				-- the getter returns the name of the product as a String with exactly 1 multiplicity. 
+		operation getDescription() : String[1];			-- the getter returns the description of the product as a String with exactly 1 multiplicity. 
+		operation getIcon() : Icon[?];					-- the getter returns the Icon of the product as an Icon with 0 or 1 multiplicity. (a product may not have an icon)
+		operation getPrice() : Integer[1];				-- the getter returns the price in CENTS of the product as an integer with exactly 1 multiplicity. 
+		operation getQuantity() : Integer[1];			-- the getter returns the quantity of the product as an integer with exactly 1 multiplicity. 
+		
+		-- the following invariants are written here instead of under the attributes in Product for better public visibility to the vendsys package and inheritance to Product class
+		
+		invariant NonNegativeId: self.getID() >= 0;					-- an invariant state that the return value for retrieving an ID must not be negative
+		invariant HasName: self.getName() <> null and self.getName().size() > 0;	-- an invariant state that the return value for retrieving a name must not be empty or null
+		invariant HasDescription: self.getDescription() <> null;	-- an invariant state that the return value for retrieving a name must not be null
+		invariant PositivePrice: self.getPrice() > 0;				-- an invariant state that the return value for retrieving a price must be positive (not even zero)
+		invariant PayablePrice: self.getPrice().mod(5) = 0;			-- an invariant state that the return value for retrieving a price must be divisible by 5 (no penny acceptable)
+		invariant NonNegativeStock: self.getQuantity() >= 0;		-- an invariant state that the return value for retrieving a quantity must not be negative
+	}
+
+	class Product extends IProductInfo
+	{
+		operation getID() : Integer[1] {			-- the implement the same method from IProductInfo
+			body: m_iID;							-- a postcondition that the return value must be the same as the attribute m_iID stored in this object instance
+		}
+		operation getName() : String[1] {			-- implement the same method from IProductInfo
+			body: m_sName;							-- a postcondition that the return value must be the same as the attribute m_sName stored in this object instance
+		}
+		operation getDescription() : String[1] {	-- implement the same method from IProductInfo
+			body: m_sDescription;					-- a postcondition that the return value must be the same as the attribute m_sDescription stored in this object instance
+		}
+		operation getIcon() : Icon[?] {				-- implement the same method from IProductInfo
+			body: m_iIcon;							-- a postcondition that the return value must be the same as the attribute m_iIcon stored in this object instance
+		}
+		operation getPrice() : Integer[1] {			-- implement the same method from IProductInfo
+			body: m_dPrice;							-- a postcondition that the return value must be the same as the attribute m_dPrice stored in this object instance
+		}
+		operation getQuantity() : Integer[1] {		-- implement the same method from IProductInfo
+			body: m_iQuantity;						-- a postcondition that the return value must be the same as the attribute m_iQuantity stored in this object instance
+		}
+		operation setID(iID : Integer[1]) {			-- the setter that takes an integer with multiplicity of 1 as argument to modify the attribute m_iID
+			precondition Pre1: iID >= 0;			-- a precondition that the value to replace ID in this object must not be negative
+			postcondition Post1: m_iID = iID;		-- a postcondition that the replaced ID must be the same as the argument value
+		}
+		operation setName(sName : String[1]) {		-- the setter that takes a String with multiplicity of 1 as argument to modify the attribute m_sName
+			precondition Pre1: sName <> null and sName.size() > 0;	-- a precondition that the value to replace name in this object must not be empty or null
+			postcondition Post1: m_sName = sName;	-- a postcondition that the replaced name must be the same as the argument value
+		}
+		operation setDescription(sDescription : String[1]) {		-- the setter that takes a String with multiplicity of 1 as argument to modify the attribute m_sDescription
+			precondition Pre1: sDescription <> null;				-- a precondition that the value to replace description in this object must not be null
+			postcondition Post1: m_sDescription = sDescription;		-- a postcondition that the replaced description must be the same as the argument value
+		}
+		operation setIcon(iIcon : Icon[?]) {		-- the setter that takes an Icon with multiplicity of 1 as argument to modify the attribute m_iIcon
+			postcondition Post1: m_iIcon = iIcon;	-- a postcondition that the replaced icon must be the same as the argument object
+		}
+		operation setPrice(iPrice : Integer[1]) {	-- the setter that takes an integer with multiplicity of 1 as argument to modify the attribute m_dPrice
+			precondition Pre1: (iPrice > 0) and (iPrice.mod(5) = 0);	-- a precondition that the value to replace price in this object must be positive and divisible by 5
+			postcondition Post1: m_dPrice = iPrice;	-- a postcondition that the replaced price must be the same as the argument value
+		}
+		operation setQuantity(iQuantity : Integer[1]) {				-- the setter that takes an integer with multiplicity of 1 as argument to modify the attribute m_iQuantity
+			precondition Pre1: iQuantity >= 0;						-- a precondition that the value to replace quantity in this object must not be negative
+			postcondition Post1: m_iQuantity = iQuantity;			-- a postcondition that the replaced quantity must be the same as the argument value
+		}
+		
+		attribute m_iID : Integer[1];				-- product's ID in integer
+		attribute m_sName : String[1];				-- product's name in String
+		attribute m_sDescription : String[1];		-- product's description in String
+		attribute m_iIcon : Icon[?] { transient };	-- product's icon in Icon (can be null; it is transient since it won't be stored as a java.swing.* defined object)
+		attribute m_dPrice : Integer[1];			-- product's price in integer in CENTS (changed due to java's floating point value issues that mistakes mod operations)
+		attribute m_iQuantity : Integer[1];			-- product's quantity in integer
+	}
+	
+	abstract class IProductDatabase { interface }
+	{
+		operation getProducts() : IProductInfo[*] { ordered };	-- the getter returns a list of products (the order is fixed due to the initialization and calls from the selector panel)
+		operation decrementQuantity(piProduct : IProductInfo[1]) {				-- the modifier that takes a product object as argument and decrement the quantity of that product
+			precondition KnownProduct: self.getProducts()->includes(piProduct);	-- a precondition that the argument product must exist in the current list of products
+			precondition InStock: piProduct.getQuantity() > 0;					-- a precondition that the product list must not be empty
+		}
+		
+		-- these two invariants for product list are written under interface instead of in MyProductDatabase since they are guaranteed publicly instead of during the implementation
+		
+		invariant NoNullProducts: self.getProducts()->excludes(null);			-- an invariant state that all products in the list must not be null
+		invariant UniqueIds: self.getProducts()->isUnique(p | p.getID());		-- an invariant state that all products in the list must have unique ids
+	}
+
+	class MyProductDatabase extends IProductDatabase
+	{
+		operation getProducts() : IProductInfo[*] { ordered } {				-- implement the same method from IProductDatabase
+			body: pProducts;												-- a postcondition that the return value must be the same as the attribute pProducts stored in this object instance
+		}
+		operation getProduct(iProductID : Integer[1]) : IProductInfo[1] {	-- the getter that takes the product id as argument and returns the corresponding product object
+			body: pProducts->at(iProductID + 1);							-- a postcondition that the returned product is the same as (id + 1) index on the product list (lists start from 1 in OCL)
+			precondition Pre1: iProductID >= 0 and iProductID < pProducts->size();	-- a precondition that the argument id must be non-negative and not exceed the maximum index of the list
+		}
+		operation getNumProducts() : Integer[1] {							-- the getter that returns the number of products in the list
+			body: pProducts->size();										-- a postcondition that the return value is the same as the list size
+		}
+		operation decrementQuantity(piProduct : IProductInfo[1]) {			-- implement the same method from IProductDatabase
+			precondition Pre1: pProducts->includes(piProduct);				-- inherit the same precondition from IProductDatabase
+			precondition Pre2: piProduct.getQuantity() > 0;					-- inherit the same precondition from IProductDatabase
+			postcondition Post1: pProducts->at(piProduct.getID() + 1).m_iQuantity		-- a postcondition that the quantity of targeted product is 1 unit smaller than original
+			                   	 = pProducts@pre->at(piProduct.getID() + 1).m_iQuantity@pre - 1;
+			postcondition Post2: pProducts->reject(q | q = piProduct)->					-- a postcondition that all other product than the targeted product must not be modified
+							   	 forAll(q | q.m_iQuantity = q.m_iQuantity@pre);
+			postcondition SameCatalogue: pProducts = pProducts@pre;			-- a postcondition that the product list hasn't be modified
+		}
+		
+		property pProducts : Product[*] { ordered composes };	-- product list (property is equivalent to attribute for OCLinEcore's class type; orders matter with the id's; composed by Product)
+		
+		-- the other two invariants for product list are written here because they are only guaranteed by the constructor initializes them
+		
+		invariant NotEmpty: pProducts->notEmpty();				-- an invariant state that the product list must not be empty
+		invariant IdIsIndex: Sequence{1..pProducts->size()}->forAll(i | pProducts->at(i).m_iID = i - 1);	-- an invariant state that the list index (start from 1 in OCL) must match the product ids
+	}
+
+	/* Section TWO: Payments
+	 *
+	 * CoinCount is a package-private class in package vendsys (declared in CashRegister.java), which holds the number of
+	 * quarters, dimes and nickels returned as change in one transaction. CashRegister::takeOutChange() creates and returns it,
+	 * and PayMachine reads it to tell the GUI which coins drop out. It is a value object and not part of a design pattern.
+	 *
+	 * SuncardReceipt is a class in package vendsys, which records one Suncard (card) payment: the account charged and the
+	 * amount deducted in CENTS. PayMachine::chargeAccount() creates it when the inserted cash is less than the price, and
+	 * CashRegister keeps it in its receipt list. It is a value object and not part of a design pattern.
+	 *
+	 * CashRegister is a class in package vendsys, which stores the coins and dollar bills inside the machine and the list of
+	 * card receipts. It adds inserted money, takes out change, and reports the maximum change it can guarantee. It is owned
+	 * by PayMachine (composition) and is only reached through it, so it acts as a subsystem class behind the Facade
+	 * (VirtualVendingMachine) from facade design pattern.
+	 *
+	 * PayMachine is a class in package vendsys, which handles the customer's payment: the cash balance in CENTS, the inserted
+	 * Suncard, the maximum balance, and the out-of-order status. It accepts or rejects coins and bills, charges the card or
+	 * deducts the cash for a purchase, and returns change through its CashRegister. It acts as a ConcreteSubject from observer
+	 * design pattern, which notifies its IPayMachineListener (PayPanel in the gui package) of balance updates and returned
+	 * coins. It also acts as a Colleague from mediator design pattern, since it reports going out of order to its owner
+	 * VirtualVendingMachine instead of to the other parts directly.
+	 */
+
+
+	class CoinCount
+	{
+		-- Helper to calculate the total value of coins in this coin set
+		operation value() : Integer[1] {				-- the custom helper operation that returns the value of coins in cents by adding values to each quarter/dime/nickel (helper to save complexity)
+			body: 25 * NUM_QUARTERS + 10 * NUM_DIMES + 5 * NUM_NICKELS;	-- a postcondition that the return value must be equal to the number of quarters * 25, plus number of dimes * 10, 
+		}																-- plus number of Nickels * 5
+		
+		attribute NUM_QUARTERS : Integer[1] = '0';		-- number of quarters in integer with multiplicity of 1, initialized as 0
+		attribute NUM_DIMES : Integer[1] = '0';			-- number of dimes in integer with multiplicity of 1, initialized as 0
+		attribute NUM_NICKELS : Integer[1] = '0';		-- number of nickels in integer with multiplicity of 1, initialized as 0
+		
+		invariant NonNegative: NUM_QUARTERS >= 0 and NUM_DIMES >= 0 and NUM_NICKELS >= 0;	-- an invariant state that all of the numbers of coins must not be negative
+	}
+
+	class SuncardReceipt
+	{
+		operation getAccount() : Integer[1] {			-- the getter that returns the account ID of the Suncard
+			body: m_iAccount;							-- a postcondition that the return value must be the same as the attribute m_iAccount
+		}
+		operation getAmountDeducted() : Integer[1] {	-- the getter that returns the amount deducted to the Suncard in this receipt
+			body: m_dAmountDeducted;					-- a postcondition that the return value must be the same as the attribute m_dAmountDeducted
+		}
+		
+		attribute m_iAccount : Integer[1];				-- the account ID going to take the Suncard Receipt in integer with a multiplicity of 1
+		attribute m_dAmountDeducted : Integer[1];		-- the amount deducted to the Suncard account due to this receipt in CENTS in integer with a multiplicity of 1
+		
+		invariant ValidAccount: m_iAccount > 0;				-- an invariant state that the account id must be positive
+		invariant PositiveCharge: m_dAmountDeducted > 0;	-- an invariant state the the charge must be positive
+	}
+
+	class CashRegister
+	{
+		-- Helper to calculate the total value of coins in this payment
+		operation coinValue() : Integer[1] {			-- the custom helper operation that returns the value of coins in cents by adding values to each quarter/dime/nickel (helper to save complexity)
+			body: 25 * m_iNumQuarters + 10 * m_iNumDimes + 5 * m_iNumNickels;	-- a postcondition that the return value is calculated in the same way as value() in CoinCount
+		}
+		-- Helper to define whether exact change is possible with the coins in stock
+		operation canMakeChange(amount : Integer[1]) : Boolean[1] {	-- the custom helper operation that takes an integer of the payment amount and returns a boolean whether a change is possible to make
+			body: Sequence{0..m_iNumQuarters}->exists(q |			-- a postcondition that the return value must be the same as there exists a combination of coins in stock to get the amount
+			      Sequence{0..m_iNumDimes}->exists(d |
+			      Sequence{0..m_iNumNickels}->exists(n | 25 * q + 10 * d + 5 * n = amount)));
+		}
+		operation maximumChange() : Integer[1] {							-- the selector method that returns the maximum possible change depending on the nickels, dimes, and quarters on stock
+			postcondition Post1: (result >= 0) and (result.mod(5) = 0);		-- a postcondition that the return maximum change is non-negative and divisible by 5
+			postcondition Post2: Sequence{1..result.div(5)}->forAll(k | self.canMakeChange(5 * k));	-- a postcondition that every amount from 1 to the return value is payable
+			postcondition Post3: not self.canMakeChange(result + 5);		-- a postcondition that the return value is the maximum change (adding 5 cents to it won't be payable)
+		}
+		operation addQuarters(count : Integer[1]) {			-- the modifier method that takes the payment counts for quarters as argument, and re-stock attribute numQuarters by the same number
+			precondition Pre1: count > 0;					-- a precondition that the count must be positive
+			postcondition Post1: m_iNumQuarters = m_iNumQuarters@pre + count;							-- a postcondition that the result numQuarters must be equal to the original numQuarters plus the argument
+			postcondition Post2: m_iNumDimes = m_iNumDimes@pre and m_iNumNickels = m_iNumNickels@pre	-- a postcondition that the result other attributes must remain the same as original
+			               		 and m_iNumDollars = m_iNumDollars@pre and m_alReceipts = m_alReceipts@pre;
+		}
+		operation addDimes(count : Integer[1]) {			-- the modifier method that takes the payment counts for dimes as argument, and re-stock attribute numDimes by the same number
+			precondition Pre1: count > 0;					-- a precondition that the count must be positive
+			postcondition Post1: m_iNumDimes = m_iNumDimes@pre + count;										-- a postcondition that the result numDimes must be equal to the original numDimes plus the argument
+			postcondition Post2: m_iNumQuarters = m_iNumQuarters@pre and m_iNumNickels = m_iNumNickels@pre	-- a postcondition that the result other attributes must remain the same as original
+			               		 and m_iNumDollars = m_iNumDollars@pre and m_alReceipts = m_alReceipts@pre;
+		}
+		operation addNickels(count : Integer[1]) {			-- the modifier method that takes the payment counts for nickels as argument, and re-stock attribute numNickels by the same number
+			precondition Pre1: count > 0;					-- a precondition that the count must be positive
+			postcondition Post1: m_iNumNickels = m_iNumNickels@pre + count;
+			postcondition Post2: m_iNumQuarters = m_iNumQuarters@pre and m_iNumDimes = m_iNumDimes@pre	-- a postcondition that the result numNickels must be equal to the original numNickels plus the argument
+			               and m_iNumDollars = m_iNumDollars@pre and m_alReceipts = m_alReceipts@pre;	-- a postcondition that the result other attributes must remain the same as original
+		}
+		operation addDollars(count : Integer[1]) {			-- the modifier method that takes the payment dollar bills for nickels as argument, and re-stock attribute numDollars by the same number
+			precondition Pre1: count > 0;					-- a precondition that the count must be positive
+			postcondition Post1: m_iNumDollars = m_iNumDollars@pre + count;
+			postcondition Post2: m_iNumQuarters = m_iNumQuarters@pre and m_iNumDimes = m_iNumDimes@pre	-- a postcondition that the result numDollars must be equal to the original numDollars plus the argument
+			               and m_iNumNickels = m_iNumNickels@pre and m_alReceipts = m_alReceipts@pre;	-- a postcondition that the result other attributes must remain the same as original
+		}
+		operation addReceipt(receipt : SuncardReceipt[1]) {		-- the modifier method that takes the SuncardReceipt as argument
+			precondition Pre1: receipt <> null;					-- a precondition that the Suncard receipt object must not be null
+			precondition Pre2: m_alReceipts->excludes(receipt);	-- a precondition that the Suncard receipt for this payment cannot be used and shown in the list of recorded receipts
+			postcondition Post1: m_alReceipts = m_alReceipts@pre->append(receipt);						-- a postcondition that the result record list must be equal with the new receipt appended to the old list
+			postcondition Post2: m_iNumQuarters = m_iNumQuarters@pre and m_iNumDimes = m_iNumDimes@pre	-- a postcondition that none of the other attributes are modified
+			               and m_iNumNickels = m_iNumNickels@pre and m_iNumDollars = m_iNumDollars@pre;
+		}
+		operation takeOutChange(amount : Integer[1]) : CoinCount[1] {	-- the modifier method that takes the change amount in CENTS as input and return the change coin set in a CoinCount object
+			precondition Pre1: (amount >= 0) and (amount.mod(5) = 0);	-- a precondition that the amount must be non-negative and divisible by 5
+			precondition Pre2: self.canMakeChange(amount);				-- a precondition that the amount must be able to make change
+			postcondition Post1: result.oclIsNew();						-- a postcondition that the returned CoinCount object is newly created
+			postcondition Post2: result.value() = amount;				-- a postcondition that the value of the returned change is equal to the argument of change amount
+			postcondition Post3: m_iNumQuarters = m_iNumQuarters@pre - result.NUM_QUARTERS	-- a postcondition that all the corresponding coins numbers are deducted to the coins used in the change set
+			               		 and m_iNumDimes = m_iNumDimes@pre - result.NUM_DIMES
+			               		 and m_iNumNickels = m_iNumNickels@pre - result.NUM_NICKELS;
+			postcondition Post4: m_iNumDollars = m_iNumDollars@pre and m_alReceipts = m_alReceipts@pre;
+		}
+		
+		attribute m_iNumQuarters : Integer[1] = '20';			-- number of quarters in stock in integer with a multiplicity of 1, initialized as 20
+		attribute m_iNumDimes : Integer[1] = '20';				-- number of dimes in stock in integer with a multiplicity of 1, initialized as 20
+		attribute m_iNumNickels : Integer[1] = '20';			-- number of nickels in stock in integer with a multiplicity of 1, initialized as 20
+		attribute m_iNumDollars : Integer[1] = '0';				-- number of dollars in stock in integer with a multiplicity of 1, initialized as 0
+		property m_alReceipts : SuncardReceipt[*] { ordered };	-- the list of receipts for records and it is ordered for checking the last recorded receipt in this design
+		
+		invariant NonNegativeStock: m_iNumQuarters >= 0 and m_iNumDimes >= 0	-- an invariant state that all numbers of coins must not be negative
+		                            and m_iNumNickels >= 0 and m_iNumDollars >= 0;
+		invariant NoNullReceipts: m_alReceipts->excludes(null);					-- an invariant state that all receipts stored in the record list must not be null
+	}
+
+	class PayMachine
+	{
+		operation getBalance() : Integer[1] {		-- the getter that returns the balance of the user in CENTS in integer
+			body: m_dBalance;						-- a postcondition that the return value must be equal to the attribute m_dBalance
+		}
+		operation getAccount() : Integer[1] {		-- the getter that returns the account id of the user in integer
+			body: m_current_account;				-- a postcondition that the return value must be equal to the attribute currentAccount
+		}
+		operation setPayMachineListener(pmlListener : IPayMachineListener[?]) {	-- the modifier method that takes the a listener instance as argument and save to its property fields
+			postcondition Post1: m_pmlListener = pmlListener;					-- a postcondition that the result listener is the same as the argument
+			postcondition Post2: m_dBalance = m_dBalance@pre;					-- a postcondition that the other attributes (balance) remains the same
+		}
+		operation insertQuarter() {					-- the modifier that tries to insert a quarter to the pay machine
+			postcondition Post1: if not m_bOutOfOrder@pre and m_dBalance@pre + 25 <= m_dMaximumBalance then				-- a postcondition that A: if wasn't out of order and won't exceed max balance after insertion
+			        			 	 m_dBalance = m_dBalance@pre + 25 and m_crRegister.m_iNumQuarters = m_crRegister.m_iNumQuarters@pre + 1	 -- A: then the value and number of quarters will be added.
+			   					 else																										 -- B: otherwise,
+			       					 m_dBalance = m_dBalance@pre and m_crRegister.m_iNumQuarters = m_crRegister.m_iNumQuarters@pre			 -- B: then, the value and number remain the same
+			   					 endif;
+		}
+		operation insertDime() {					-- the modifier that tries to insert a dime to the pay machine
+			postcondition Post1: if not m_bOutOfOrder@pre and m_dBalance@pre + 10 <= m_dMaximumBalance then				-- a postcondition that A: if wasn't out of order and won't exceed max balance after insertion
+			       					 m_dBalance = m_dBalance@pre + 10 and m_crRegister.m_iNumDimes = m_crRegister.m_iNumDimes@pre + 1		 -- A: then the value and number of dimes will be added.
+			   					 else																										 -- B: otherwise,
+			        	 			 m_dBalance = m_dBalance@pre and m_crRegister.m_iNumDimes = m_crRegister.m_iNumDimes@pre				 -- B: then, the value and number remain the same
+			   					 endif;
+		}
+		operation insertNickel() {
+			postcondition Post1: if not m_bOutOfOrder@pre and m_dBalance@pre + 5 <= m_dMaximumBalance then				-- a postcondition that A: if wasn't out of order and won't exceed max balance after insertion
+			       					 m_dBalance = m_dBalance@pre + 5 and m_crRegister.m_iNumNickels = m_crRegister.m_iNumNickels@pre + 1	 -- A: then the value and number of nickels will be added.
+			   					 else																										 -- B: otherwise,
+			       					 m_dBalance = m_dBalance@pre and m_crRegister.m_iNumNickels = m_crRegister.m_iNumNickels@pre			 -- B: then, the value and number remain the same
+			   					 endif;
+		}
+		operation insertDollar() : Boolean[1] {		-- the modifier that tries to insert a dime to the pay machine and returns whether the insertion succeeded
+			postcondition Post1: result = (not m_bOutOfOrder@pre and m_dBalance@pre + 100 <= m_dMaximumBalance);		-- a postcondition that the return value is not out of order and not exceed max balance after insertion
+			postcondition Post2: if result then																			-- a postcondition that A: if so,
+			       					 m_dBalance = m_dBalance@pre + 100 and m_crRegister.m_iNumDollars = m_crRegister.m_iNumDollars@pre + 1	 -- A: then the value and number of dollars will be added.
+			   					 else																										 -- B: otherwise,
+			       					 m_dBalance = m_dBalance@pre and m_crRegister.m_iNumDollars = m_crRegister.m_iNumDollars@pre			 -- B: then, the value and number remain the same
+			   					 endif;
+		}
+		operation insertSuncard(iAccount : Integer[1]) {		-- the setter that takes the ID of Suncard as argument and set attribute m_current_account as the same ID
+			precondition Pre1: iAccount > 0;					-- a precondition that the account ID must be positive
+			postcondition Post1: m_current_account = iAccount;	-- a postcondition that the result m_current_account must be the same as the argument
+			postcondition Post2: m_dBalance = m_dBalance@pre;	-- a postcondition that the other attributes (balance) is not modified
+		}
+		operation removeAccount() {								-- the modifier that removes the current account from the pay machine by setting the ID to 0
+			postcondition Post1: m_current_account = 0;			-- a postcondition that the result account ID is equal to 0
+			postcondition Post2: m_dBalance = m_dBalance@pre;	-- a postcondition that the other attributes (balance) is not modified
+		}
+		operation chargeAccount(iAmount : Integer[1]) {			-- the modifier that calls SuncardReceipt for card payment when the balance is not enough for payment
+			precondition CardInserted: m_current_account > 0;	-- a precondition that there must be a inserted card id must be positive (must exist and valid)
+			precondition CashTooLow: iAmount > m_dBalance;		-- a precondition that the cash balance is lower than payment amount for charging the card (no need to charge when equivalence)
+			postcondition OneReceipt: m_crRegister.m_alReceipts->size() = m_crRegister.m_alReceipts@pre->size() + 1;	-- a postcondition that there is one and only one receipt made and saved to the register
+			postcondition ReceiptValues: m_crRegister.m_alReceipts->last().oclIsNew() 									-- a postcondition that there is a correct new receipt added to the last register's receipts list
+										 and m_crRegister.m_alReceipts->last().m_iAccount = m_current_account@pre 
+										 and m_crRegister.m_alReceipts->last().m_dAmountDeducted = iAmount - m_dBalance@pre;
+			postcondition CashApplied: m_dBalance = 0;			-- a postcondition that the result balance must be equal to 0 (all cash paid off)
+			postcondition CardEjected: m_current_account = 0;	-- a postcondition that the card is forgotten after payment to prevent unintended usage (next user may use the same card without this)
+		}
+		operation deductBalance(iAmount : Integer[1]) {			-- the modifier that takes the payment amount as argument and deduct it to the cash balance for direct cash payment
+			precondition Pre1: (iAmount > 0) and (iAmount.mod(5) = 0);		-- a precondition that the payment amount is positive and divisible by 5
+			precondition Pre2: iAmount <= m_dBalance;						-- a precondition that the cash balance is higher or equal to payment amount for full cash payment
+			postcondition Post1: m_dBalance = m_dBalance@pre - iAmount;		-- a postcondition that the result cash balance is deducted by the payment
+			postcondition Post2: m_crRegister.coinValue() = (25 * m_crRegister.m_iNumQuarters@pre 	-- a postcondition that the coins in the register remains the same
+								 + 10 * m_crRegister.m_iNumDimes@pre + 5 * m_crRegister.m_iNumNickels@pre
+			);
+		}
+		operation returnChange() {								-- the modifier that returns the coin change for this payment in several situations and send the update to listener
+			precondition Payable: m_crRegister.canMakeChange(m_dBalance);	-- a precondition that the balance must be payable by quarters/dimes/nickels
+			postcondition BalanceZero: m_dBalance = 0;						-- a postcondition that the balance is zero after the change (excessive coins are returned)
+			postcondition CoinsOut: m_crRegister.coinValue() = (25 * m_crRegister.m_iNumQuarters@pre 	-- a postcondition that the coins in the register remains the same
+									+ 10 * m_crRegister.m_iNumDimes@pre + 5 * m_crRegister.m_iNumNickels@pre) - m_dBalance@pre;		
+			postcondition OutOfOrder: m_bOutOfOrder = (m_bOutOfOrder@pre or m_crRegister.maximumChange() < m_dMaximumBalance);	-- a postcondition that m_bOutOfOrder is true when it was out of order or it runs out of coins
+		}
+		operation clearBalance() {								-- the modifier that clears the balance for this payment and send the update to listener
+			postcondition Post1: m_dBalance = 0;				-- a postcondition that the result balance is equal to 0
+			postcondition Post2: m_crRegister.coinValue() = (25 * m_crRegister.m_iNumQuarters@pre 		-- a postcondition that the coins in the register remains the same
+								 + 10 * m_crRegister.m_iNumDimes@pre + 5 * m_crRegister.m_iNumNickels@pre);
+		}
+		
+		property m_vvmOwner#m_pmPayMachine : VirtualVendingMachine[1];	-- the virtual vending machine instances with a multiplicity of 1
+		property m_pmlListener : IPayMachineListener[?];				-- the listener instance with a multiplicity of 0 or 1
+		attribute m_dMaximumBalance : Integer[1] { readonly };			-- the fixed maximum balance for the cash inserted in CENTS in integer with a multiplicity of 1
+		property m_crRegister : CashRegister[1] { composes };			-- the cash register inside the pay machine with a multiplicity of 1 (compose the pay machine)
+		attribute m_dBalance : Integer[1] = '0';						-- the current cash balance inserted by the user in integer with a multiplicity of 1 (initialized to 0)
+		attribute m_current_account : Integer[1] = '0';					-- the current suncard id inserted by the user in integer with a multiplicity of 1 (initialized to 0)
+		attribute m_bOutOfOrder : Boolean[1] = 'false';					-- the current status of out-of-order in boolean with a multiplicity of 1 (initialized to false)
+		
+		invariant OwnerLink: m_vvmOwner.m_pmPayMachine = self;			-- an invariant state that this pay machine is linked to the vvm instance
+		invariant PositiveLimit: (m_dMaximumBalance > 0) and (m_dMaximumBalance.mod(5) = 0);	-- an invariant state that the maximum balance is positive and divisible by 5
+		invariant BalanceInRange: m_dBalance >= 0 and m_dBalance <= m_dMaximumBalance;			-- an invariant state that the current balance is non negative and not exceed the maximum
+		invariant WholeNickels: m_dBalance.mod(5) = 0;					-- an invariant state that the current balance is divisible by 5
+		invariant ValidAccount: m_current_account >= 0;					-- an invariant state that the current account id is non negative (0 for no account)
+		invariant ChangeGuaranteed: not m_bOutOfOrder implies m_crRegister.maximumChange() >= m_dMaximumBalance;	-- an invariant state that out-of-order if current balance exceeds the maximum
+		invariant SharedState: m_bOutOfOrder implies m_vvmOwner.m_bOutOfOrder;					-- an invariant state that the status out-of-order is shared with the vvm owner
+	}
+
+	/* Section THREE: Machine and its components
+	 *
+	 * OutputDisplay is a class in package vendsys, which holds the text currently shown on the machine's display. It acts as a
+	 * ConcreteSubject from observer design pattern, which notifies its IOutputDisplayListener (OutputDisplayPanel in the gui
+	 * package) whenever the text changes, and as a subsystem class behind the Facade from facade design pattern.
+	 *
+	 * ProductDispenser is a class in package vendsys, which delivers the bought product. It stores no state and only passes
+	 * the event on: it acts as a ConcreteSubject from observer design pattern, which notifies its IProductDispenserListener
+	 * (DispenserPanel in the gui package) to show the product dropping out, and as a subsystem class behind the Facade.
+	 *
+	 * ProductSelector is a class in package vendsys, which handles the product buttons: it sends the product list to the
+	 * display and forwards the customer's buy and info requests to the machine. It acts as a ConcreteSubject from observer
+	 * design pattern, which notifies its IProductSelectorListener (SelectorPanel in the gui package), and as a Colleague from
+	 * mediator design pattern, since it passes buyItem() and showProductDesc() to VirtualVendingMachine.
+	 *
+	 * VirtualVendingMachine is a class in package vendsys, which represents the whole machine. It creates and owns
+	 * ProductSelector, OutputDisplay, PayMachine and ProductDispenser (composition), uses the product database, and carries
+	 * out a purchase by coordinating all of them. It acts as the Facade from facade design pattern, giving the gui package one
+	 * entry point to the vendsys subsystem; as the Mediator from mediator design pattern, since its parts communicate through
+	 * it instead of with each other; and as the Context from strategy design pattern, since it uses the product database only
+	 * through the IProductDatabase interface.
+	 */
+
+	class OutputDisplay
+	{
+		operation displayString(sData : String[1]) {				-- the iterator that iterate through the data and print them out to the interface
+			precondition Pre1: sData <> null;						-- a precondition that the argument data to display in string is not null
+			postcondition Post1: m_sCurrentOutput = sData;			-- a postcondition that the string to output is the the same as the data
+		}
+		operation setOutputDisplayListener(odlListener : IOutputDisplayListener[?]) {	-- the modifier that takes a listener instance as argument and set it to the fields
+			postcondition Post1: m_odlListener = odlListener;							-- a postcondition that the stored listener instance is the same as the argument
+			postcondition Post2: m_sCurrentOutput = m_sCurrentOutput@pre;				-- a postcondition that the other attributes (output string) is not modified
+		}
+		
+		attribute m_sCurrentOutput : String[1];					-- output for display in string with a multiplicity of 1
+		property m_odlListener : IOutputDisplayListener[?];		-- listener for output display in IOutputDisplayListener with a multiplicity of 0 or 1.
+		
+		invariant HasText: m_sCurrentOutput <> null;			-- an invariant sate that the output string must not be null
+	}
+
+	class ProductDispenser
+	{
+		operation dispenseProduct(piProduct : IProductInfo[1]) {	-- dispense the argument product from the vending machine to the interface
+			precondition Pre1: piProduct <> null;					-- a precondition that the product instance to dispense is not null
+		}
+		operation setProductDispenserListener(pdlListener : IProductDispenserListener[?]) {	-- the modifier that takes a listener instance as argument and set it to the fields
+			postcondition Post1: m_pdlListener = pdlListener;								-- a postcondition that the stored listener instance is the same as the argument
+		}
+		
+		property m_pdlListener : IProductDispenserListener[?];		-- listener for dispenser in IProductDispenserListener with a multiplicity of 0 or 1.
+	}
+
+	class ProductSelector
+	{
+		operation displayProducts();				-- the iterator that iterate through the products list and display them to the output
+		
+		operation setProductSelectorListener(pslListener : IProductSelectorListener[?]) {	-- the modifier that takes a listener instance as argument and set it to the fields
+			postcondition Post1: m_pslListener = pslListener;								-- a postcondition that the stored listener instance is the same as the argument
+		}
+		operation showProductDesc(piProduct : IProductInfo[1]) {					-- the selector that retrieve the argument product's description and send to the output
+			precondition Pre1: m_vvmMachine.getProducts()->includes(piProduct);		-- a precondition that the argument product is in the products list
+		}
+		operation buyItem(piProduct : IProductInfo[1]) {							-- the modifier that takes a product instance and make the payment if qualified to buy
+			precondition Pre1: m_vvmMachine.canBuy(piProduct);						-- a precondition that the argument product is valid and in stock, and there is a valid account inserted or a non negative cash balance
+			postcondition SelectionKept: m_piSelectedItem = m_piSelectedItem@pre;	-- a postcondition that the selected item remains the same
+		}
+		operation setSelectedItem(piProduct : IProductInfo[?]) {					-- the modifier that set the field m_piSelectedItem to the passed argument of a product's instance
+			precondition Pre1: piProduct = null or m_vvmMachine.getProducts()->includes(piProduct);	-- a precondition that the argument product is not null (unselected) or a product on the list (selected)
+			postcondition Post1: m_piSelectedItem = piProduct;						-- a postcondition that the product set in the field is the same as the argument
+		}
+		
+		property m_vvmMachine#m_psProductSelector : VirtualVendingMachine[1];		-- virtual vending machine reference with a multiplicity of 1
+		property m_pslListener : IProductSelectorListener[?];						-- listener for selector in IProductSelectorListener with a  multiplicity of 0 or 1
+		property m_piSelectedItem : IProductInfo[?];								-- product selected in IProductInfo (Product) with a multiplicity of 0 or 1
+		
+		invariant MachineLink: m_vvmMachine.m_psProductSelector = self;				-- an invariant state that this selector is linked to the vvm reference stored in the fields
+		invariant ValidSelection: m_piSelectedItem <> null implies m_vvmMachine.getProducts()->includes(m_piSelectedItem);	-- an invariant state that there must be a product selected from the list unless nothing selected
+	}
+
+	class VirtualVendingMachine
+	{
+		operation getProducts() : IProductInfo[*] { ordered } {		-- the getter that returns the products list (ordered since id = index)
+			body: m_pdProducts.getProducts();						-- a postcondition that the return value is the same as the list stored in the database
+		}
+		operation getProductSelector() : ProductSelector[1] {		-- the getter that returns the product selector instance
+			body: m_psProductSelector;								-- a postcondition that the return value is the dame as the attribute m_psProductSelector
+		}
+		operation getOutputDisplay() : OutputDisplay[1] {			-- the getter that returns the output display instance
+			body: m_odOutputDisplay;								-- a postcondition that the return value is the same as the attribute m_odOutputDisplay
+		}
+		operation getPayMachine() : PayMachine[1] {					-- the getter that returns the pay machine instance
+			body: m_pmPayMachine;									-- a postcondition that the return value is the same as the attribute m_pmPayMachine
+		}
+		operation getProductDispenser() : ProductDispenser[1] {		-- the getter that returns the product dispenser instance
+			body: m_pdDispenser;									-- a postcondition that the return value is the same as the attribute m_pdDispenser
+		}
+		operation canBuy(p : IProductInfo[1]) : Boolean[1] {		-- the helper that checks whether the argument product is able to make a purchase
+			body: not m_bOutOfOrder									-- a postcondition that the return values to equivalent to A: the machine is in stock,
+			      and self.getProducts()->includes(p)																		-- B: the product is on the list,
+			      and p.getQuantity() > 0																					-- C: positive quantity,
+			      and (m_pmPayMachine.getBalance() >= p.getPrice() or m_pmPayMachine.getAccount() > 0);						-- D: non-negative cash balance or valid sun card inserted
+		}
+		operation showProductDesc(piProduct : IProductInfo[1]) {								-- the selector that retrieve the argument product's description and send to the output
+			precondition Pre1: self.getProducts()->includes(piProduct);							-- a precondition that the argument product is in the products list
+			postcondition Post1: if m_bOutOfOrder then											-- a postcondition that A: if product is out of order, 
+			        			 	m_odOutputDisplay.m_sCurrentOutput = m_odOutputDisplay.m_sCurrentOutput@pre		 -- A: then the output does not change
+			    				 else																				 -- B: otherwise,
+			        				m_odOutputDisplay.m_sCurrentOutput = piProduct.getDescription()					 -- B: then the output should be equal to the argument product description
+			    				 endif;
+		}
+		operation buyItem(piProduct : IProductInfo[1]) {																		-- the modifier that process the purchase of a target product passed by argument
+			precondition CanBuy: self.canBuy(piProduct);																		-- a precondition that the argument product and the machine state is qualified to purchase
+			postcondition StockDown: piProduct.getQuantity() = piProduct.oclAsType(Product).m_iQuantity@pre - 1;				-- a postcondition that the targeted product stock quantity is deducted by 1
+			postcondition Message: m_odOutputDisplay.m_sCurrentOutput = 'Enjoy your '.concat(piProduct.getName());				-- a postcondition that the output string is correct displayed
+			postcondition CashSale: m_pmPayMachine.m_dBalance@pre >= piProduct.getPrice() implies								-- a postcondition that the user did not make a card receipt as cash balance input is enough
+			    					m_pmPayMachine.m_crRegister.m_alReceipts->size() = m_pmPayMachine.m_crRegister.m_alReceipts@pre->size();
+			postcondition CardSale: m_pmPayMachine.m_dBalance@pre < piProduct.getPrice() implies								-- a postcondition that the user did make a card receipt since the cash balance is not enough
+			   					 	m_pmPayMachine.m_crRegister.m_alReceipts->size() = m_pmPayMachine.m_crRegister.m_alReceipts@pre->size() + 1;
+			postcondition SessionEnd: m_pmPayMachine.getBalance() = 0 and m_pmPayMachine.getAccount() = 0;						-- a postcondition that all cash balance is returned and the card account is reset
+		}
+		operation goOutOfOrder() {															-- the modifier that the changes the state m_bOutOfOrder to true
+			postcondition Post1: m_bOutOfOrder;												-- a postcondition that the attribute m_bOutOfOrder is correctly set to true
+			postcondition Post2: m_pmPayMachine.m_bOutOfOrder;								-- a postcondition that the pay machine's attribute of m_bOutOfOrder is set to true too
+			postcondition Post3: m_odOutputDisplay.m_sCurrentOutput = 'OUT OF ORDER';		-- a postcondition that the output display correctly shows the out of order message
+		}
+		
+		property m_pdProducts : IProductDatabase[1];									-- products database instance in IProductDatabase with a multiplicity of 1
+		property m_psProductSelector#m_vvmMachine : ProductSelector[1] { composes };	-- product selector instance in ProductSelector with a multiplicity of 1 (composer of vvm)
+		property m_odOutputDisplay : OutputDisplay[1] { composes };						-- output display instance in OutputDisplay with a multiplicity of 1 (composer of vvm)
+		property m_pmPayMachine#m_vvmOwner : PayMachine[1] { composes };				-- pay machine instance in PayMachine with a multiplicity of 1 (composer of vvm)
+		property m_pdDispenser : ProductDispenser[1] { composes };						-- product dispenser instance in ProductDispenser with a multiplicity of 1 (composer of vvm)
+		attribute m_bOutOfOrder : Boolean[1] = 'false';									-- status whether the whole vending machine is in stock
+		
+		invariant BackLinks: m_psProductSelector.m_vvmMachine = self and m_pmPayMachine.m_vvmOwner = self;	-- an invariant state that the vvm instances of composer selector and pay machine are linked to this machine
+		invariant SharedState: m_pmPayMachine.m_bOutOfOrder implies m_bOutOfOrder;		-- an invariant state that this vvm is out of order as the pay machine is out of order
+	}
+
+	/* Section FOUR: Listener interfaces
+	 * 
+	 * IPayMachineListener, IProductSelectorListener, IOutputDisplayListener and IProductDispenserListener are the interfaces
+	 * in package vendsys, which define the update messages that PayMachine, ProductSelector, OutputDisplay and
+	 * ProductDispenser send when their state changes. They act as the Observer from observer design pattern. The classes in
+	 * the gui package (PayPanel, SelectorPanel, OutputDisplayPanel, DispenserPanel) implement them as ConcreteObservers, so
+	 * vendsys never depends on the GUI directly. Each subject keeps at most one listener (multiplicity 0..1), and the
+	 * preconditions below state what every listener can rely on when it is notified.
+	 */
+
+
+	abstract class IPayMachineListener { interface }
+	{
+		operation returnChange(iNumQuarters : Integer[1], iNumDimes : Integer[1], iNumNickels : Integer[1]) {	-- return the coins on the user interface
+			precondition Pre1: iNumQuarters >= 0 and iNumDimes >= 0 and iNumNickels >= 0;						-- a precondition that all numbers of coins are non negative
+			precondition Pre2: iNumQuarters + iNumDimes + iNumNickels > 0;										-- a precondition that there is at least one coin to return
+		}
+		operation balanceUpdated(iBalance : Integer[1]) {					-- update the balance on the user interface
+			precondition Pre1: (iBalance >= 0) and (iBalance.mod(5) = 0);	-- a precondition that the argument balance must be non negative and divisble by 5
+		}
+	}
+
+	abstract class IProductSelectorListener { interface }
+	{
+		operation updateDisplay(piProducts : IProductInfo[*]) {		-- update the products display on the user interface
+			precondition Pre1: piProducts->excludes(null);			-- a precondition that the products list to display does not include a null instance
+		}
+		operation itemSelected(piProduct : IProductInfo[1]) {		-- choose and show the product on the user interface
+			precondition Pre1: piProduct <> null;					-- a precondition that the selected product must not be null
+		}
+		operation itemDeselected(piProduct : IProductInfo[1]) {		-- un-select the product on the user interface
+			precondition Pre1: piProduct <> null;					-- a precondition that the un-selected product must not be null
+		}
+	}
+
+	abstract class IOutputDisplayListener { interface }	
+	{
+		operation updateDisplay(sData : String[1]) {		-- update the output display data string
+			precondition Pre1: sData <> null;				-- a precondition that the argument string must not be null
+		}
+	}
+
+	abstract class IProductDispenserListener { interface }
+	{
+		operation dispenseProduct(piProduct : IProductInfo[1]) {	-- dispense the product to the user on the user interface
+			precondition Pre1: piProduct <> null;					-- a precondition that product to dispense must not be null
+		}
+	}
+}

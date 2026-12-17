@@ -1,0 +1,674 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="vvm" nsURI="http://www.asu.edu/cse460/vvm" nsPrefix="vvm">
+  <eAnnotations source="http://www.eclipse.org/OCL/Import">
+    <details key="ecore" value="http://www.eclipse.org/emf/2002/Ecore"/>
+  </eAnnotations>
+  <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+    <details key="invocationDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+    <details key="settingDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+    <details key="validationDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+  </eAnnotations>
+  <eClassifiers xsi:type="ecore:EDataType" name="Icon" instanceClassName="javax.swing.Icon"
+      serializable="false"/>
+  <eClassifiers xsi:type="ecore:EClass" name="IProductInfo" abstract="true" interface="true">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+      <details key="documentation" value=" Section ONE: Products&#xA; * &#xA; * IProductInfo is the interface in package vendsys for Product, which defines all the selector methods.&#xA; * &#xA; * Product is the class from package extern, defines the frame for all the product objects in the vending machine. &#xA; * It implements the interface IProductInfo from vendsys. The java code defines the attributes, and the operations of &#xA; * selectors(getters) and modifiers(setters).&#xA; * &#xA; * IProductDatabase is the interface in package vendsys for Product, which defines all the selector methods. It acts&#xA; * as Strategy from strategy design pattern, defines the selector to return the full list of products and the modifier &#xA; * to decrement the quantity of a specific product. &#xA; * &#xA; * MyProductDatabase is the class from package extern, defines the list to store the product objects and method to access&#xA; * and modify the products. It acts as a ConcreteStrategy from strategy design pattern, provides the detailed algorithm &#xA; * encapsulated by the interface. &#xA; "/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="NonNegativeId HasName HasDescription PositivePrice PayablePrice NonNegativeStock"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="NonNegativeId" value="self.getID() >= 0"/>
+      <details key="HasName" value="self.getName() &lt;> null and self.getName().size() > 0"/>
+      <details key="HasDescription" value="self.getDescription() &lt;> null"/>
+      <details key="PositivePrice" value="self.getPrice() > 0"/>
+      <details key="PayablePrice" value="self.getPrice().mod(5) = 0"/>
+      <details key="NonNegativeStock" value="self.getQuantity() >= 0"/>
+    </eAnnotations>
+    <eOperations name="getID" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    <eOperations name="getName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eOperations name="getDescription" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eOperations name="getIcon" eType="#//Icon"/>
+    <eOperations name="getPrice" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    <eOperations name="getQuantity" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Product" eSuperTypes="#//IProductInfo">
+    <eOperations name="getID" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="m_iID"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="getName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="m_sName"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="getDescription" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="m_sDescription"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="getIcon" eType="#//Icon">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="m_iIcon"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="getPrice" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="m_dPrice"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="getQuantity" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="m_iQuantity"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="setID">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="iID >= 0"/>
+        <details key="post_Post1" value="m_iID = iID"/>
+      </eAnnotations>
+      <eParameters name="iID" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    </eOperations>
+    <eOperations name="setName">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="sName &lt;> null and sName.size() > 0"/>
+        <details key="post_Post1" value="m_sName = sName"/>
+      </eAnnotations>
+      <eParameters name="sName" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    </eOperations>
+    <eOperations name="setDescription">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="sDescription &lt;> null"/>
+        <details key="post_Post1" value="m_sDescription = sDescription"/>
+      </eAnnotations>
+      <eParameters name="sDescription" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    </eOperations>
+    <eOperations name="setIcon">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="post_Post1" value="m_iIcon = iIcon"/>
+      </eAnnotations>
+      <eParameters name="iIcon" eType="#//Icon"/>
+    </eOperations>
+    <eOperations name="setPrice">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="(iPrice > 0) and (iPrice.mod(5) = 0)"/>
+        <details key="post_Post1" value="m_dPrice = iPrice"/>
+      </eAnnotations>
+      <eParameters name="iPrice" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    </eOperations>
+    <eOperations name="setQuantity">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="iQuantity >= 0"/>
+        <details key="post_Post1" value="m_iQuantity = iQuantity"/>
+      </eAnnotations>
+      <eParameters name="iQuantity" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m_iID" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m_sName" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m_sDescription" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m_iIcon" eType="#//Icon"
+        transient="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m_dPrice" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m_iQuantity" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IProductDatabase" abstract="true" interface="true">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="NoNullProducts UniqueIds"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="NoNullProducts" value="self.getProducts()->excludes(null)"/>
+      <details key="UniqueIds" value="self.getProducts()->isUnique(p | p.getID())"/>
+    </eAnnotations>
+    <eOperations name="getProducts" upperBound="-1" eType="#//IProductInfo">
+      <eAnnotations source="http://www.eclipse.org/OCL/Collection">
+        <details key="nullFree" value="false"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="decrementQuantity">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_KnownProduct" value="self.getProducts()->includes(piProduct)"/>
+        <details key="pre_InStock" value="piProduct.getQuantity() > 0"/>
+      </eAnnotations>
+      <eParameters name="piProduct" lowerBound="1" eType="#//IProductInfo"/>
+    </eOperations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="MyProductDatabase" eSuperTypes="#//IProductDatabase">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="NotEmpty IdIsIndex"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="NotEmpty" value="pProducts->notEmpty()"/>
+      <details key="IdIsIndex" value="Sequence{1..pProducts->size()}->forAll(i | pProducts->at(i).m_iID = i - 1)"/>
+    </eAnnotations>
+    <eOperations name="getProducts" upperBound="-1" eType="#//IProductInfo">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="pProducts"/>
+      </eAnnotations>
+      <eAnnotations source="http://www.eclipse.org/OCL/Collection">
+        <details key="nullFree" value="false"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="getProduct" lowerBound="1" eType="#//IProductInfo">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="pProducts->at(iProductID + 1)"/>
+        <details key="pre_Pre1" value="iProductID >= 0 and iProductID &lt; pProducts->size()"/>
+      </eAnnotations>
+      <eParameters name="iProductID" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    </eOperations>
+    <eOperations name="getNumProducts" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="pProducts->size()"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="decrementQuantity">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="pProducts->includes(piProduct)"/>
+        <details key="pre_Pre2" value="piProduct.getQuantity() > 0"/>
+        <details key="post_Post1" value="pProducts->at(piProduct.getID() + 1).m_iQuantity&#x9;&#x9;-- a postcondition that the quantity of targeted product is 1 unit smaller than original&#xA;&#x9;&#x9;&#x9;                   &#x9; = pProducts@pre->at(piProduct.getID() + 1).m_iQuantity@pre - 1"/>
+        <details key="post_Post2" value="pProducts->reject(q | q = piProduct)->&#x9;&#x9;&#x9;&#x9;&#x9;-- a postcondition that all other product than the targeted product must not be modified&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;   &#x9; forAll(q | q.m_iQuantity = q.m_iQuantity@pre)"/>
+        <details key="post_SameCatalogue" value="pProducts = pProducts@pre"/>
+      </eAnnotations>
+      <eParameters name="piProduct" lowerBound="1" eType="#//IProductInfo"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="pProducts" upperBound="-1"
+        eType="#//Product" containment="true">
+      <eAnnotations source="http://www.eclipse.org/OCL/Collection">
+        <details key="nullFree" value="false"/>
+      </eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="CoinCount">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+      <details key="documentation" value=" Section TWO: Payments&#xA; *&#xA; * CoinCount is a package-private class in package vendsys (declared in CashRegister.java), which holds the number of&#xA; * quarters, dimes and nickels returned as change in one transaction. CashRegister::takeOutChange() creates and returns it,&#xA; * and PayMachine reads it to tell the GUI which coins drop out. It is a value object and not part of a design pattern.&#xA; *&#xA; * SuncardReceipt is a class in package vendsys, which records one Suncard (card) payment: the account charged and the&#xA; * amount deducted in CENTS. PayMachine::chargeAccount() creates it when the inserted cash is less than the price, and&#xA; * CashRegister keeps it in its receipt list. It is a value object and not part of a design pattern.&#xA; *&#xA; * CashRegister is a class in package vendsys, which stores the coins and dollar bills inside the machine and the list of&#xA; * card receipts. It adds inserted money, takes out change, and reports the maximum change it can guarantee. It is owned&#xA; * by PayMachine (composition) and is only reached through it, so it acts as a subsystem class behind the Facade&#xA; * (VirtualVendingMachine) from facade design pattern.&#xA; *&#xA; * PayMachine is a class in package vendsys, which handles the customer's payment: the cash balance in CENTS, the inserted&#xA; * Suncard, the maximum balance, and the out-of-order status. It accepts or rejects coins and bills, charges the card or&#xA; * deducts the cash for a purchase, and returns change through its CashRegister. It acts as a ConcreteSubject from observer&#xA; * design pattern, which notifies its IPayMachineListener (PayPanel in the gui package) of balance updates and returned&#xA; * coins. It also acts as a Colleague from mediator design pattern, since it reports going out of order to its owner&#xA; * VirtualVendingMachine instead of to the other parts directly.&#xA; "/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="NonNegative"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="NonNegative" value="NUM_QUARTERS >= 0 and NUM_DIMES >= 0 and NUM_NICKELS >= 0"/>
+    </eAnnotations>
+    <eOperations name="value" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="25 * NUM_QUARTERS + 10 * NUM_DIMES + 5 * NUM_NICKELS"/>
+      </eAnnotations>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="NUM_QUARTERS" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"
+        defaultValueLiteral="0"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="NUM_DIMES" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"
+        defaultValueLiteral="0"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="NUM_NICKELS" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"
+        defaultValueLiteral="0"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="SuncardReceipt">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="ValidAccount PositiveCharge"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="ValidAccount" value="m_iAccount > 0"/>
+      <details key="PositiveCharge" value="m_dAmountDeducted > 0"/>
+    </eAnnotations>
+    <eOperations name="getAccount" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="m_iAccount"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="getAmountDeducted" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="m_dAmountDeducted"/>
+      </eAnnotations>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m_iAccount" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m_dAmountDeducted" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="CashRegister">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="NonNegativeStock NoNullReceipts"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="NonNegativeStock" value="m_iNumQuarters >= 0 and m_iNumDimes >= 0&#x9;-- an invariant state that all numbers of coins must not be negative&#xA;&#x9;&#x9;                            and m_iNumNickels >= 0 and m_iNumDollars >= 0"/>
+      <details key="NoNullReceipts" value="m_alReceipts->excludes(null)"/>
+    </eAnnotations>
+    <eOperations name="coinValue" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="25 * m_iNumQuarters + 10 * m_iNumDimes + 5 * m_iNumNickels"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="canMakeChange" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="Sequence{0..m_iNumQuarters}->exists(q |&#x9;&#x9;&#x9;-- a postcondition that the return value must be the same as there exists a combination of coins in stock to get the amount&#xA;&#x9;&#x9;&#x9;      Sequence{0..m_iNumDimes}->exists(d |&#xA;&#x9;&#x9;&#x9;      Sequence{0..m_iNumNickels}->exists(n | 25 * q + 10 * d + 5 * n = amount)))"/>
+      </eAnnotations>
+      <eParameters name="amount" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    </eOperations>
+    <eOperations name="maximumChange" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="post_Post1" value="(result >= 0) and (result.mod(5) = 0)"/>
+        <details key="post_Post2" value="Sequence{1..result.div(5)}->forAll(k | self.canMakeChange(5 * k))"/>
+        <details key="post_Post3" value="not self.canMakeChange(result + 5)"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="addQuarters">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="count > 0"/>
+        <details key="post_Post1" value="m_iNumQuarters = m_iNumQuarters@pre + count"/>
+        <details key="post_Post2" value="m_iNumDimes = m_iNumDimes@pre and m_iNumNickels = m_iNumNickels@pre&#x9;-- a postcondition that the result other attributes must remain the same as original&#xA;&#x9;&#x9;&#x9;               &#x9;&#x9; and m_iNumDollars = m_iNumDollars@pre and m_alReceipts = m_alReceipts@pre"/>
+      </eAnnotations>
+      <eParameters name="count" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    </eOperations>
+    <eOperations name="addDimes">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="count > 0"/>
+        <details key="post_Post1" value="m_iNumDimes = m_iNumDimes@pre + count"/>
+        <details key="post_Post2" value="m_iNumQuarters = m_iNumQuarters@pre and m_iNumNickels = m_iNumNickels@pre&#x9;-- a postcondition that the result other attributes must remain the same as original&#xA;&#x9;&#x9;&#x9;               &#x9;&#x9; and m_iNumDollars = m_iNumDollars@pre and m_alReceipts = m_alReceipts@pre"/>
+      </eAnnotations>
+      <eParameters name="count" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    </eOperations>
+    <eOperations name="addNickels">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="count > 0"/>
+        <details key="post_Post1" value="m_iNumNickels = m_iNumNickels@pre + count"/>
+        <details key="post_Post2" value="m_iNumQuarters = m_iNumQuarters@pre and m_iNumDimes = m_iNumDimes@pre&#x9;-- a postcondition that the result numNickels must be equal to the original numNickels plus the argument&#xA;&#x9;&#x9;&#x9;               and m_iNumDollars = m_iNumDollars@pre and m_alReceipts = m_alReceipts@pre"/>
+      </eAnnotations>
+      <eParameters name="count" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    </eOperations>
+    <eOperations name="addDollars">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="count > 0"/>
+        <details key="post_Post1" value="m_iNumDollars = m_iNumDollars@pre + count"/>
+        <details key="post_Post2" value="m_iNumQuarters = m_iNumQuarters@pre and m_iNumDimes = m_iNumDimes@pre&#x9;-- a postcondition that the result numDollars must be equal to the original numDollars plus the argument&#xA;&#x9;&#x9;&#x9;               and m_iNumNickels = m_iNumNickels@pre and m_alReceipts = m_alReceipts@pre"/>
+      </eAnnotations>
+      <eParameters name="count" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    </eOperations>
+    <eOperations name="addReceipt">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="receipt &lt;> null"/>
+        <details key="pre_Pre2" value="m_alReceipts->excludes(receipt)"/>
+        <details key="post_Post1" value="m_alReceipts = m_alReceipts@pre->append(receipt)"/>
+        <details key="post_Post2" value="m_iNumQuarters = m_iNumQuarters@pre and m_iNumDimes = m_iNumDimes@pre&#x9;-- a postcondition that none of the other attributes are modified&#xA;&#x9;&#x9;&#x9;               and m_iNumNickels = m_iNumNickels@pre and m_iNumDollars = m_iNumDollars@pre"/>
+      </eAnnotations>
+      <eParameters name="receipt" lowerBound="1" eType="#//SuncardReceipt"/>
+    </eOperations>
+    <eOperations name="takeOutChange" lowerBound="1" eType="#//CoinCount">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="(amount >= 0) and (amount.mod(5) = 0)"/>
+        <details key="pre_Pre2" value="self.canMakeChange(amount)"/>
+        <details key="post_Post1" value="result.oclIsNew()"/>
+        <details key="post_Post2" value="result.value() = amount"/>
+        <details key="post_Post3" value="m_iNumQuarters = m_iNumQuarters@pre - result.NUM_QUARTERS&#x9;-- a postcondition that all the corresponding coins numbers are deducted to the coins used in the change set&#xA;&#x9;&#x9;&#x9;               &#x9;&#x9; and m_iNumDimes = m_iNumDimes@pre - result.NUM_DIMES&#xA;&#x9;&#x9;&#x9;               &#x9;&#x9; and m_iNumNickels = m_iNumNickels@pre - result.NUM_NICKELS"/>
+        <details key="post_Post4" value="m_iNumDollars = m_iNumDollars@pre and m_alReceipts = m_alReceipts@pre"/>
+      </eAnnotations>
+      <eParameters name="amount" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m_iNumQuarters" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"
+        defaultValueLiteral="20"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m_iNumDimes" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"
+        defaultValueLiteral="20"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m_iNumNickels" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"
+        defaultValueLiteral="20"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m_iNumDollars" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"
+        defaultValueLiteral="0"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="m_alReceipts" upperBound="-1"
+        eType="#//SuncardReceipt">
+      <eAnnotations source="http://www.eclipse.org/OCL/Collection">
+        <details key="nullFree" value="false"/>
+      </eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="PayMachine">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="OwnerLink PositiveLimit BalanceInRange WholeNickels ValidAccount ChangeGuaranteed SharedState"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="OwnerLink" value="m_vvmOwner.m_pmPayMachine = self"/>
+      <details key="PositiveLimit" value="(m_dMaximumBalance > 0) and (m_dMaximumBalance.mod(5) = 0)"/>
+      <details key="BalanceInRange" value="m_dBalance >= 0 and m_dBalance &lt;= m_dMaximumBalance"/>
+      <details key="WholeNickels" value="m_dBalance.mod(5) = 0"/>
+      <details key="ValidAccount" value="m_current_account >= 0"/>
+      <details key="ChangeGuaranteed" value="not m_bOutOfOrder implies m_crRegister.maximumChange() >= m_dMaximumBalance"/>
+      <details key="SharedState" value="m_bOutOfOrder implies m_vvmOwner.m_bOutOfOrder"/>
+    </eAnnotations>
+    <eOperations name="getBalance" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="m_dBalance"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="getAccount" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="m_current_account"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="setPayMachineListener">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="post_Post1" value="m_pmlListener = pmlListener"/>
+        <details key="post_Post2" value="m_dBalance = m_dBalance@pre"/>
+      </eAnnotations>
+      <eParameters name="pmlListener" eType="#//IPayMachineListener"/>
+    </eOperations>
+    <eOperations name="insertQuarter">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="post_Post1" value="if not m_bOutOfOrder@pre and m_dBalance@pre + 25 &lt;= m_dMaximumBalance then&#x9;&#x9;&#x9;&#x9;-- a postcondition that A: if wasn't out of order and won't exceed max balance after insertion&#xA;&#x9;&#x9;&#x9;        &#x9;&#x9;&#x9; &#x9; m_dBalance = m_dBalance@pre + 25 and m_crRegister.m_iNumQuarters = m_crRegister.m_iNumQuarters@pre + 1&#x9; -- A: then the value and number of quarters will be added.&#xA;&#x9;&#x9;&#x9;   &#x9;&#x9;&#x9;&#x9;&#x9; else&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9; -- B: otherwise,&#xA;&#x9;&#x9;&#x9;       &#x9;&#x9;&#x9;&#x9;&#x9; m_dBalance = m_dBalance@pre and m_crRegister.m_iNumQuarters = m_crRegister.m_iNumQuarters@pre&#x9;&#x9;&#x9; -- B: then, the value and number remain the same&#xA;&#x9;&#x9;&#x9;   &#x9;&#x9;&#x9;&#x9;&#x9; endif"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="insertDime">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="post_Post1" value="if not m_bOutOfOrder@pre and m_dBalance@pre + 10 &lt;= m_dMaximumBalance then&#x9;&#x9;&#x9;&#x9;-- a postcondition that A: if wasn't out of order and won't exceed max balance after insertion&#xA;&#x9;&#x9;&#x9;       &#x9;&#x9;&#x9;&#x9;&#x9; m_dBalance = m_dBalance@pre + 10 and m_crRegister.m_iNumDimes = m_crRegister.m_iNumDimes@pre + 1&#x9;&#x9; -- A: then the value and number of dimes will be added.&#xA;&#x9;&#x9;&#x9;   &#x9;&#x9;&#x9;&#x9;&#x9; else&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9; -- B: otherwise,&#xA;&#x9;&#x9;&#x9;        &#x9; &#x9;&#x9;&#x9; m_dBalance = m_dBalance@pre and m_crRegister.m_iNumDimes = m_crRegister.m_iNumDimes@pre&#x9;&#x9;&#x9;&#x9; -- B: then, the value and number remain the same&#xA;&#x9;&#x9;&#x9;   &#x9;&#x9;&#x9;&#x9;&#x9; endif"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="insertNickel">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="post_Post1" value="if not m_bOutOfOrder@pre and m_dBalance@pre + 5 &lt;= m_dMaximumBalance then&#x9;&#x9;&#x9;&#x9;-- a postcondition that A: if wasn't out of order and won't exceed max balance after insertion&#xA;&#x9;&#x9;&#x9;       &#x9;&#x9;&#x9;&#x9;&#x9; m_dBalance = m_dBalance@pre + 5 and m_crRegister.m_iNumNickels = m_crRegister.m_iNumNickels@pre + 1&#x9; -- A: then the value and number of nickels will be added.&#xA;&#x9;&#x9;&#x9;   &#x9;&#x9;&#x9;&#x9;&#x9; else&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9; -- B: otherwise,&#xA;&#x9;&#x9;&#x9;       &#x9;&#x9;&#x9;&#x9;&#x9; m_dBalance = m_dBalance@pre and m_crRegister.m_iNumNickels = m_crRegister.m_iNumNickels@pre&#x9;&#x9;&#x9; -- B: then, the value and number remain the same&#xA;&#x9;&#x9;&#x9;   &#x9;&#x9;&#x9;&#x9;&#x9; endif"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="insertDollar" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="post_Post1" value="result = (not m_bOutOfOrder@pre and m_dBalance@pre + 100 &lt;= m_dMaximumBalance)"/>
+        <details key="post_Post2" value="if result then&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;-- a postcondition that A: if so,&#xA;&#x9;&#x9;&#x9;       &#x9;&#x9;&#x9;&#x9;&#x9; m_dBalance = m_dBalance@pre + 100 and m_crRegister.m_iNumDollars = m_crRegister.m_iNumDollars@pre + 1&#x9; -- A: then the value and number of dollars will be added.&#xA;&#x9;&#x9;&#x9;   &#x9;&#x9;&#x9;&#x9;&#x9; else&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9; -- B: otherwise,&#xA;&#x9;&#x9;&#x9;       &#x9;&#x9;&#x9;&#x9;&#x9; m_dBalance = m_dBalance@pre and m_crRegister.m_iNumDollars = m_crRegister.m_iNumDollars@pre&#x9;&#x9;&#x9; -- B: then, the value and number remain the same&#xA;&#x9;&#x9;&#x9;   &#x9;&#x9;&#x9;&#x9;&#x9; endif"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="insertSuncard">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="iAccount > 0"/>
+        <details key="post_Post1" value="m_current_account = iAccount"/>
+        <details key="post_Post2" value="m_dBalance = m_dBalance@pre"/>
+      </eAnnotations>
+      <eParameters name="iAccount" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    </eOperations>
+    <eOperations name="removeAccount">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="post_Post1" value="m_current_account = 0"/>
+        <details key="post_Post2" value="m_dBalance = m_dBalance@pre"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="chargeAccount">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_CardInserted" value="m_current_account > 0"/>
+        <details key="pre_CashTooLow" value="iAmount > m_dBalance"/>
+        <details key="post_OneReceipt" value="m_crRegister.m_alReceipts->size() = m_crRegister.m_alReceipts@pre->size() + 1"/>
+        <details key="post_ReceiptValues" value="m_crRegister.m_alReceipts->last().oclIsNew() &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;-- a postcondition that there is a correct new receipt added to the last register's receipts list&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9; and m_crRegister.m_alReceipts->last().m_iAccount = m_current_account@pre &#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9; and m_crRegister.m_alReceipts->last().m_dAmountDeducted = iAmount - m_dBalance@pre"/>
+        <details key="post_CashApplied" value="m_dBalance = 0"/>
+        <details key="post_CardEjected" value="m_current_account = 0"/>
+      </eAnnotations>
+      <eParameters name="iAmount" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    </eOperations>
+    <eOperations name="deductBalance">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="(iAmount > 0) and (iAmount.mod(5) = 0)"/>
+        <details key="pre_Pre2" value="iAmount &lt;= m_dBalance"/>
+        <details key="post_Post1" value="m_dBalance = m_dBalance@pre - iAmount"/>
+        <details key="post_Post2" value="m_crRegister.coinValue() = (25 * m_crRegister.m_iNumQuarters@pre &#x9;-- a postcondition that the coins in the register remains the same&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9; + 10 * m_crRegister.m_iNumDimes@pre + 5 * m_crRegister.m_iNumNickels@pre&#xA;&#x9;&#x9;&#x9;)"/>
+      </eAnnotations>
+      <eParameters name="iAmount" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    </eOperations>
+    <eOperations name="returnChange">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Payable" value="m_crRegister.canMakeChange(m_dBalance)"/>
+        <details key="post_BalanceZero" value="m_dBalance = 0"/>
+        <details key="post_CoinsOut" value="m_crRegister.coinValue() = (25 * m_crRegister.m_iNumQuarters@pre &#x9;-- a postcondition that the coins in the register remains the same&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;+ 10 * m_crRegister.m_iNumDimes@pre + 5 * m_crRegister.m_iNumNickels@pre) - m_dBalance@pre"/>
+        <details key="post_OutOfOrder" value="m_bOutOfOrder = (m_bOutOfOrder@pre or m_crRegister.maximumChange() &lt; m_dMaximumBalance)"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="clearBalance">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="post_Post1" value="m_dBalance = 0"/>
+        <details key="post_Post2" value="m_crRegister.coinValue() = (25 * m_crRegister.m_iNumQuarters@pre &#x9;&#x9;-- a postcondition that the coins in the register remains the same&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9; + 10 * m_crRegister.m_iNumDimes@pre + 5 * m_crRegister.m_iNumNickels@pre)"/>
+      </eAnnotations>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="m_vvmOwner" lowerBound="1"
+        eType="#//VirtualVendingMachine" eOpposite="#//VirtualVendingMachine/m_pmPayMachine"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="m_pmlListener" eType="#//IPayMachineListener"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m_dMaximumBalance" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"
+        changeable="false"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="m_crRegister" lowerBound="1"
+        eType="#//CashRegister" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m_dBalance" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"
+        defaultValueLiteral="0"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m_current_account" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"
+        defaultValueLiteral="0"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m_bOutOfOrder" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean" defaultValueLiteral="false"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="OutputDisplay">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+      <details key="documentation" value=" Section THREE: Machine and its components&#xA; *&#xA; * OutputDisplay is a class in package vendsys, which holds the text currently shown on the machine's display. It acts as a&#xA; * ConcreteSubject from observer design pattern, which notifies its IOutputDisplayListener (OutputDisplayPanel in the gui&#xA; * package) whenever the text changes, and as a subsystem class behind the Facade from facade design pattern.&#xA; *&#xA; * ProductDispenser is a class in package vendsys, which delivers the bought product. It stores no state and only passes&#xA; * the event on: it acts as a ConcreteSubject from observer design pattern, which notifies its IProductDispenserListener&#xA; * (DispenserPanel in the gui package) to show the product dropping out, and as a subsystem class behind the Facade.&#xA; *&#xA; * ProductSelector is a class in package vendsys, which handles the product buttons: it sends the product list to the&#xA; * display and forwards the customer's buy and info requests to the machine. It acts as a ConcreteSubject from observer&#xA; * design pattern, which notifies its IProductSelectorListener (SelectorPanel in the gui package), and as a Colleague from&#xA; * mediator design pattern, since it passes buyItem() and showProductDesc() to VirtualVendingMachine.&#xA; *&#xA; * VirtualVendingMachine is a class in package vendsys, which represents the whole machine. It creates and owns&#xA; * ProductSelector, OutputDisplay, PayMachine and ProductDispenser (composition), uses the product database, and carries&#xA; * out a purchase by coordinating all of them. It acts as the Facade from facade design pattern, giving the gui package one&#xA; * entry point to the vendsys subsystem; as the Mediator from mediator design pattern, since its parts communicate through&#xA; * it instead of with each other; and as the Context from strategy design pattern, since it uses the product database only&#xA; * through the IProductDatabase interface.&#xA; "/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="HasText"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="HasText" value="m_sCurrentOutput &lt;> null"/>
+    </eAnnotations>
+    <eOperations name="displayString">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="sData &lt;> null"/>
+        <details key="post_Post1" value="m_sCurrentOutput = sData"/>
+      </eAnnotations>
+      <eParameters name="sData" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    </eOperations>
+    <eOperations name="setOutputDisplayListener">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="post_Post1" value="m_odlListener = odlListener"/>
+        <details key="post_Post2" value="m_sCurrentOutput = m_sCurrentOutput@pre"/>
+      </eAnnotations>
+      <eParameters name="odlListener" eType="#//IOutputDisplayListener"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m_sCurrentOutput" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="m_odlListener" eType="#//IOutputDisplayListener"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ProductDispenser">
+    <eOperations name="dispenseProduct">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="piProduct &lt;> null"/>
+      </eAnnotations>
+      <eParameters name="piProduct" lowerBound="1" eType="#//IProductInfo"/>
+    </eOperations>
+    <eOperations name="setProductDispenserListener">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="post_Post1" value="m_pdlListener = pdlListener"/>
+      </eAnnotations>
+      <eParameters name="pdlListener" eType="#//IProductDispenserListener"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="m_pdlListener" eType="#//IProductDispenserListener"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ProductSelector">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="MachineLink ValidSelection"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="MachineLink" value="m_vvmMachine.m_psProductSelector = self"/>
+      <details key="ValidSelection" value="m_piSelectedItem &lt;> null implies m_vvmMachine.getProducts()->includes(m_piSelectedItem)"/>
+    </eAnnotations>
+    <eOperations name="displayProducts"/>
+    <eOperations name="setProductSelectorListener">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="post_Post1" value="m_pslListener = pslListener"/>
+      </eAnnotations>
+      <eParameters name="pslListener" eType="#//IProductSelectorListener"/>
+    </eOperations>
+    <eOperations name="showProductDesc">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="m_vvmMachine.getProducts()->includes(piProduct)"/>
+      </eAnnotations>
+      <eParameters name="piProduct" lowerBound="1" eType="#//IProductInfo"/>
+    </eOperations>
+    <eOperations name="buyItem">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="m_vvmMachine.canBuy(piProduct)"/>
+        <details key="post_SelectionKept" value="m_piSelectedItem = m_piSelectedItem@pre"/>
+      </eAnnotations>
+      <eParameters name="piProduct" lowerBound="1" eType="#//IProductInfo"/>
+    </eOperations>
+    <eOperations name="setSelectedItem">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="piProduct = null or m_vvmMachine.getProducts()->includes(piProduct)"/>
+        <details key="post_Post1" value="m_piSelectedItem = piProduct"/>
+      </eAnnotations>
+      <eParameters name="piProduct" eType="#//IProductInfo"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="m_vvmMachine" lowerBound="1"
+        eType="#//VirtualVendingMachine" eOpposite="#//VirtualVendingMachine/m_psProductSelector"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="m_pslListener" eType="#//IProductSelectorListener"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="m_piSelectedItem" eType="#//IProductInfo"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="VirtualVendingMachine">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="BackLinks SharedState"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="BackLinks" value="m_psProductSelector.m_vvmMachine = self and m_pmPayMachine.m_vvmOwner = self"/>
+      <details key="SharedState" value="m_pmPayMachine.m_bOutOfOrder implies m_bOutOfOrder"/>
+    </eAnnotations>
+    <eOperations name="getProducts" upperBound="-1" eType="#//IProductInfo">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="m_pdProducts.getProducts()"/>
+      </eAnnotations>
+      <eAnnotations source="http://www.eclipse.org/OCL/Collection">
+        <details key="nullFree" value="false"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="getProductSelector" lowerBound="1" eType="#//ProductSelector">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="m_psProductSelector"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="getOutputDisplay" lowerBound="1" eType="#//OutputDisplay">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="m_odOutputDisplay"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="getPayMachine" lowerBound="1" eType="#//PayMachine">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="m_pmPayMachine"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="getProductDispenser" lowerBound="1" eType="#//ProductDispenser">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="m_pdDispenser"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="canBuy" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="body" value="not m_bOutOfOrder&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;-- a postcondition that the return values to equivalent to A: the machine is in stock,&#xA;&#x9;&#x9;&#x9;      and self.getProducts()->includes(p)&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;-- B: the product is on the list,&#xA;&#x9;&#x9;&#x9;      and p.getQuantity() > 0&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;-- C: positive quantity,&#xA;&#x9;&#x9;&#x9;      and (m_pmPayMachine.getBalance() >= p.getPrice() or m_pmPayMachine.getAccount() > 0)"/>
+      </eAnnotations>
+      <eParameters name="p" lowerBound="1" eType="#//IProductInfo"/>
+    </eOperations>
+    <eOperations name="showProductDesc">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="self.getProducts()->includes(piProduct)"/>
+        <details key="post_Post1" value="if m_bOutOfOrder then&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;-- a postcondition that A: if product is out of order, &#xA;&#x9;&#x9;&#x9;        &#x9;&#x9;&#x9; &#x9;m_odOutputDisplay.m_sCurrentOutput = m_odOutputDisplay.m_sCurrentOutput@pre&#x9;&#x9; -- A: then the output does not change&#xA;&#x9;&#x9;&#x9;    &#x9;&#x9;&#x9;&#x9; else&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9; -- B: otherwise,&#xA;&#x9;&#x9;&#x9;        &#x9;&#x9;&#x9;&#x9;m_odOutputDisplay.m_sCurrentOutput = piProduct.getDescription()&#x9;&#x9;&#x9;&#x9;&#x9; -- B: then the output should be equal to the argument product description&#xA;&#x9;&#x9;&#x9;    &#x9;&#x9;&#x9;&#x9; endif"/>
+      </eAnnotations>
+      <eParameters name="piProduct" lowerBound="1" eType="#//IProductInfo"/>
+    </eOperations>
+    <eOperations name="buyItem">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_CanBuy" value="self.canBuy(piProduct)"/>
+        <details key="post_StockDown" value="piProduct.getQuantity() = piProduct.oclAsType(Product).m_iQuantity@pre - 1"/>
+        <details key="post_Message" value="m_odOutputDisplay.m_sCurrentOutput = 'Enjoy your '.concat(piProduct.getName())"/>
+        <details key="post_CashSale" value="m_pmPayMachine.m_dBalance@pre >= piProduct.getPrice() implies&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;-- a postcondition that the user did not make a card receipt as cash balance input is enough&#xA;&#x9;&#x9;&#x9;    &#x9;&#x9;&#x9;&#x9;&#x9;m_pmPayMachine.m_crRegister.m_alReceipts->size() = m_pmPayMachine.m_crRegister.m_alReceipts@pre->size()"/>
+        <details key="post_CardSale" value="m_pmPayMachine.m_dBalance@pre &lt; piProduct.getPrice() implies&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;-- a postcondition that the user did make a card receipt since the cash balance is not enough&#xA;&#x9;&#x9;&#x9;   &#x9;&#x9;&#x9;&#x9;&#x9; &#x9;m_pmPayMachine.m_crRegister.m_alReceipts->size() = m_pmPayMachine.m_crRegister.m_alReceipts@pre->size() + 1"/>
+        <details key="post_SessionEnd" value="m_pmPayMachine.getBalance() = 0 and m_pmPayMachine.getAccount() = 0"/>
+      </eAnnotations>
+      <eParameters name="piProduct" lowerBound="1" eType="#//IProductInfo"/>
+    </eOperations>
+    <eOperations name="goOutOfOrder">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="post_Post1" value="m_bOutOfOrder"/>
+        <details key="post_Post2" value="m_pmPayMachine.m_bOutOfOrder"/>
+        <details key="post_Post3" value="m_odOutputDisplay.m_sCurrentOutput = 'OUT OF ORDER'"/>
+      </eAnnotations>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="m_pdProducts" lowerBound="1"
+        eType="#//IProductDatabase"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="m_psProductSelector" lowerBound="1"
+        eType="#//ProductSelector" containment="true" eOpposite="#//ProductSelector/m_vvmMachine"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="m_odOutputDisplay" lowerBound="1"
+        eType="#//OutputDisplay" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="m_pmPayMachine" lowerBound="1"
+        eType="#//PayMachine" containment="true" eOpposite="#//PayMachine/m_vvmOwner"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="m_pdDispenser" lowerBound="1"
+        eType="#//ProductDispenser" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m_bOutOfOrder" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean" defaultValueLiteral="false"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IPayMachineListener" abstract="true"
+      interface="true">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+      <details key="documentation" value=" Section FOUR: Listener interfaces&#xA; * &#xA; * IPayMachineListener, IProductSelectorListener, IOutputDisplayListener and IProductDispenserListener are the interfaces&#xA; * in package vendsys, which define the update messages that PayMachine, ProductSelector, OutputDisplay and&#xA; * ProductDispenser send when their state changes. They act as the Observer from observer design pattern. The classes in&#xA; * the gui package (PayPanel, SelectorPanel, OutputDisplayPanel, DispenserPanel) implement them as ConcreteObservers, so&#xA; * vendsys never depends on the GUI directly. Each subject keeps at most one listener (multiplicity 0..1), and the&#xA; * preconditions below state what every listener can rely on when it is notified.&#xA; "/>
+    </eAnnotations>
+    <eOperations name="returnChange">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="iNumQuarters >= 0 and iNumDimes >= 0 and iNumNickels >= 0"/>
+        <details key="pre_Pre2" value="iNumQuarters + iNumDimes + iNumNickels > 0"/>
+      </eAnnotations>
+      <eParameters name="iNumQuarters" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+      <eParameters name="iNumDimes" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+      <eParameters name="iNumNickels" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    </eOperations>
+    <eOperations name="balanceUpdated">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="(iBalance >= 0) and (iBalance.mod(5) = 0)"/>
+      </eAnnotations>
+      <eParameters name="iBalance" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBigInteger"/>
+    </eOperations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IProductSelectorListener" abstract="true"
+      interface="true">
+    <eOperations name="updateDisplay">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="piProducts->excludes(null)"/>
+      </eAnnotations>
+      <eParameters name="piProducts" ordered="false" upperBound="-1" eType="#//IProductInfo">
+        <eAnnotations source="http://www.eclipse.org/OCL/Collection">
+          <details key="nullFree" value="false"/>
+        </eAnnotations>
+      </eParameters>
+    </eOperations>
+    <eOperations name="itemSelected">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="piProduct &lt;> null"/>
+      </eAnnotations>
+      <eParameters name="piProduct" lowerBound="1" eType="#//IProductInfo"/>
+    </eOperations>
+    <eOperations name="itemDeselected">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="piProduct &lt;> null"/>
+      </eAnnotations>
+      <eParameters name="piProduct" lowerBound="1" eType="#//IProductInfo"/>
+    </eOperations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IOutputDisplayListener" abstract="true"
+      interface="true">
+    <eOperations name="updateDisplay">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="sData &lt;> null"/>
+      </eAnnotations>
+      <eParameters name="sData" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    </eOperations>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="IProductDispenserListener" abstract="true"
+      interface="true">
+    <eOperations name="dispenseProduct">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+        <details key="pre_Pre1" value="piProduct &lt;> null"/>
+      </eAnnotations>
+      <eParameters name="piProduct" lowerBound="1" eType="#//IProductInfo"/>
+    </eOperations>
+  </eClassifiers>
+</ecore:EPackage>

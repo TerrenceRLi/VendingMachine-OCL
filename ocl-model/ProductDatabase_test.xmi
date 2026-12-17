@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vvm:MyProductDatabase
+    xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:vvm="http://www.asu.edu/cse460/vvm"
+    xsi:schemaLocation="http://www.asu.edu/cse460/vvm VirtualVendingMachineUML.ecore">
+  <pProducts
+      m_iID="0"
+      m_sName="Pepsi"
+      m_sDescription="Cold soda"
+      m_dPrice="125"
+      m_iQuantity="5"/>
+  <pProducts
+      m_iID="1"
+      m_sName="Doritos"
+      m_sDescription="Chips"
+      m_dPrice="100"
+      m_iQuantity="3"/>
+  <pProducts
+      m_iID="2"
+      m_sName="Granola"
+      m_sDescription="Bar"
+      m_dPrice="125"
+      m_iQuantity="4"/>
+</vvm:MyProductDatabase>
